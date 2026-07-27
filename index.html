@@ -1,0 +1,437 @@
+<title>Karpacka pętla — Rumunia 2026</title>
+<style>
+  :root{
+    --pine:#1E4D3B; --pine-soft:#2E6B52; --oxblood:#7A2E2E; --amber:#9C6A1D;
+    --bg:#F5F6F3; --card:#FFFFFF; --ink:#232A26; --mist:#5F6B63; --line:#D8DED9;
+    --chip:#E8EDE8; --legend-bg:#F6EFEF; --amber-bg:#F7F1E6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --pine:#7FB89A; --pine-soft:#5E967C; --oxblood:#C98A8A; --amber:#D9A75B;
+      --bg:#131916; --card:#1C2420; --ink:#E8ECE7; --mist:#9CA89F; --line:#313B35;
+      --chip:#243029; --legend-bg:#251D1D; --amber-bg:#272012;
+    }
+  }
+  :root[data-theme="dark"]{
+    --pine:#7FB89A; --pine-soft:#5E967C; --oxblood:#C98A8A; --amber:#D9A75B;
+    --bg:#131916; --card:#1C2420; --ink:#E8ECE7; --mist:#9CA89F; --line:#313B35;
+    --chip:#243029; --legend-bg:#251D1D; --amber-bg:#272012;
+  }
+  :root[data-theme="light"]{
+    --pine:#1E4D3B; --pine-soft:#2E6B52; --oxblood:#7A2E2E; --amber:#9C6A1D;
+    --bg:#F5F6F3; --card:#FFFFFF; --ink:#232A26; --mist:#5F6B63; --line:#D8DED9;
+    --chip:#E8EDE8; --legend-bg:#F6EFEF; --amber-bg:#F7F1E6;
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{background:var(--bg); color:var(--ink); font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif; margin:0;}
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px 80px;}
+  h1,h2,h3{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; text-wrap:balance; line-height:1.2;}
+  h1{font-size:clamp(2rem,6vw,3rem); margin:.2em 0 .1em;}
+  h2{font-size:1.7rem; color:var(--pine); margin:0 0 .4em; scroll-margin-top:90px;}
+  h3{font-size:1.2rem; margin:1.4em 0 .4em;}
+  a{color:var(--pine-soft)}
+  /* HERO */
+  .hero{padding:56px 0 28px; border-bottom:3px double var(--line);}
+  .kicker{letter-spacing:.18em; text-transform:uppercase; font-size:.75rem; color:var(--mist); font-weight:600;}
+  .hero p.lead{font-size:1.1rem; max-width:60ch; color:var(--mist); margin:.6em 0 1.2em;}
+  .stats{display:flex; flex-wrap:wrap; gap:10px;}
+  .stat{background:var(--chip); border-radius:6px; padding:8px 14px; font-size:.85rem;}
+  .stat b{display:block; font-size:1.15rem; font-variant-numeric:tabular-nums; color:var(--pine);}
+  .route{margin:26px 0 4px; font-size:.85rem; color:var(--mist); line-height:2;}
+  .route b{color:var(--ink); font-weight:600;}
+  .route .sep{color:var(--pine); padding:0 2px;}
+  /* NAV */
+  nav{position:sticky; top:0; z-index:9; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px;}
+  nav .wrap{padding:0 20px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;}
+  nav a{flex:0 0 auto; text-decoration:none; font-size:.82rem; font-weight:600; color:var(--mist); background:var(--chip); padding:6px 12px; border-radius:99px;}
+  nav a:hover,nav a:focus-visible{color:var(--bg); background:var(--pine); outline:none;}
+  /* DAY SECTIONS */
+  section.day{padding:40px 0 8px; border-bottom:1px solid var(--line);}
+  .daymeta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px;}
+  .badge{font-size:.75rem; font-weight:700; letter-spacing:.05em; padding:4px 10px; border-radius:4px; background:var(--chip); color:var(--mist); font-variant-numeric:tabular-nums;}
+  .badge.drive{background:var(--amber-bg); color:var(--amber);}
+  .badge.stay{background:var(--legend-bg); color:var(--oxblood);}
+  /* TIMELINE TABLE */
+  .tl{width:100%; border-collapse:collapse; font-size:.92rem; margin:10px 0 18px;}
+  .tl td{padding:7px 10px 7px 0; border-bottom:1px solid var(--line); vertical-align:top;}
+  .tl td.t{white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; color:var(--pine); width:7.5em;}
+  .tl tr.drv td{color:var(--mist); font-size:.87rem;}
+  .tl tr.drv td.t{color:var(--mist); font-weight:500;}
+  .tlwrap{overflow-x:auto;}
+  /* PLACE CARDS */
+  .place{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin:18px 0;}
+  .place h3{margin:0 0 2px; color:var(--ink);}
+  .place .sub{font-size:.8rem; color:var(--mist); letter-spacing:.06em; text-transform:uppercase; font-weight:600;}
+  .place p{margin:.7em 0; max-width:68ch;}
+  aside.legend{border-left:3px solid var(--oxblood); background:var(--legend-bg); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:.93rem;}
+  aside.legend .tag{color:var(--oxblood); font-weight:700; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; display:block; margin-bottom:4px;}
+  ul.facts{margin:.6em 0; padding-left:0; list-style:none;}
+  ul.facts li{padding:5px 0 5px 26px; position:relative; font-size:.93rem;}
+  ul.facts li::before{content:"◆"; position:absolute; left:6px; color:var(--pine); font-size:.7rem; top:9px;}
+  .prak{background:var(--amber-bg); border-radius:8px; padding:10px 16px; font-size:.88rem; margin:12px 0 2px;}
+  .prak b{color:var(--amber);}
+  /* PRACTICAL SECTION */
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:16px 0;}
+  .pcard{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; font-size:.93rem;}
+  .pcard h3{margin:0 0 8px; font-size:1.05rem; color:var(--pine);}
+  .ok{color:var(--pine); font-weight:700;}
+  table.mini{width:100%; border-collapse:collapse; font-size:.88rem;}
+  table.mini td{padding:5px 8px 5px 0; border-bottom:1px solid var(--line); vertical-align:top;}
+  footer{margin-top:48px; font-size:.8rem; color:var(--mist); border-top:3px double var(--line); padding-top:18px;}
+</style>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Wyprawa rodzinna · 31 lipca – 7 sierpnia 2026</div>
+  <h1>Karpacka pętla</h1>
+  <p class="lead">Osiem dni, cztery kraje i dwie górskie chaty: podziemne miasto soli, wąwóz z wiszącymi mostkami, najsłynniejsza droga świata, sto uratowanych niedźwiedzi i zamek, który nigdy nie widział Drakuli — a i tak go rozsławił.</p>
+  <div class="stats">
+    <div class="stat"><b>~2 700 km</b>za kierownicą</div>
+    <div class="stat"><b>8 dni</b>7 nocy · komplet rezerwacji</div>
+    <div class="stat"><b>4 kraje</b>SK · HU · RO + finał w Tatrach</div>
+    <div class="stat"><b>2 chaty</b>Borzești i Predeluț</div>
+  </div>
+  <p class="route"><b>Wrocław</b><span class="sep">→</span>Bratysława<span class="sep">→</span>Budapeszt<span class="sep">→</span><b>Borzești</b> (Salina + wąwóz)<span class="sep">→</span>Transfogaraska<span class="sep">→</span><b>Predeluț</b> (niedźwiedzie, Bran, kanion)<span class="sep">→</span>Sighișoara<span class="sep">→</span>Tatry<span class="sep">→</span><b>Wrocław</b></p>
+</div></div>
+
+<nav><div class="wrap">
+  <a href="#d1">1 · Bratysława</a><a href="#d2">2 · do Borzești</a><a href="#d3">3 · Salina</a><a href="#d4">4 · Transfogaraska</a><a href="#d5">5 · Niedźwiedzie i Bran</a><a href="#d6">6 · Dzień elastyczny</a><a href="#d7">7 · do Tatr</a><a href="#d8">8 · Powrót</a><a href="#praktyczne">Praktyczne</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ DZIEŃ 1 ============ -->
+<section class="day" id="d1">
+  <h2>Dzień 1 · piątek 31.07 — Wrocław → Bratysława → Budapeszt</h2>
+  <div class="daymeta"><span class="badge drive">🚗 ~530 km · ~6 h</span><span class="badge stay">🛏 Rooftop City Residence, Budapeszt</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">8:00</td><td>Wyjazd z Wrocławia (winiety CZ + SK aktywne, węgierska ze startem 31.07)</td></tr>
+    <tr class="drv"><td class="t">8:00–12:00</td><td>🚗 przez Opole – Ostravę – Brno (~330 km)</td></tr>
+    <tr><td class="t">12:00–13:15</td><td>Obiad w Bratysławie — Zylinder, Bratislava Flagship albo Gatto Matto</td></tr>
+    <tr><td class="t">13:15–15:00</td><td>Spacer po starówce + ewentualnie Zamek Bratysławski (tarasy za darmo)</td></tr>
+    <tr class="drv"><td class="t">15:00–17:15</td><td>🚗 Bratysława → Budapeszt (~200 km)</td></tr>
+    <tr><td class="t">17:15–18:15</td><td>Zakwaterowanie — <b>przy zameldowaniu zgłosić sobotni wczesny checkout!</b></td></tr>
+    <tr><td class="t">18:30–20:00</td><td>Kolacja: BESTIA (taras przy Bazylice) lub Első Pesti Rétesház</td></tr>
+    <tr><td class="t">20:15–21:45</td><td>Wieczór z iluminacjami: Parlament → Buty nad Dunajem → Most Łańcuchowy</td></tr>
+  </table></div>
+
+  <div class="place">
+    <div class="sub">Postój · Słowacja</div>
+    <h3>Bratysława — miasto koronacyjne</h3>
+    <p>Mała starówka z wielką historią: gdy Turcy zajęli Budę, to właśnie tutaj — w katedrze św. Marcina — przez prawie trzy stulecia (1563–1830) koronowano władców Węgier. Ceremonii doczekało się <b>jedenaścioro królów i królowych, w tym Maria Teresa</b>. Trasa koronacyjna jest do dziś oznaczona w bruku mosiężnymi koronami — warto patrzeć pod nogi.</p>
+    <p>Najbardziej fotografowanym mieszkańcem miasta jest jednak <b>Čumil</b> — brązowy pan wychylający się z kanału na rogu Panskiej i Laurinskiej (1997). Nikt oficjalnie nie wie, czy odpoczywa po pracy, czy zagląda pod spódnice; po dwóch ściętych przez samochody głowach dostał własny znak drogowy „Man at work".</p>
+    <ul class="facts">
+      <li>Brama Michalska to jedyna zachowana z czterech bram średniowiecznego miasta — wieża ma 51 m, a pod nią znajduje się „punkt zerowy" z odległościami do stolic świata.</li>
+      <li>Zamek Bratysławski wygląda jak odwrócony stół — spłonął w 1811 r. i przez 140 lat straszył jako ruina, odbudowano go dopiero w latach 50. XX w.</li>
+    </ul>
+  </div>
+
+  <div class="place">
+    <div class="sub">Nocleg · Węgry</div>
+    <h3>Budapeszt nocą — żelazo, złoto i pamięć</h3>
+    <p><b>Parlament</b> (1885–1904) był w chwili ukończenia największym gmachem parlamentarnym świata: 691 pomieszczeń, 20 km schodów i około 40 kg złota w zdobieniach. Architekt Imre Steindl oślepł przed końcem budowy i nigdy nie zobaczył ukończonego dzieła. Nocna iluminacja od strony Dunaju to najsłynniejszy widok Węgier.</p>
+    <p>Kilkaset metrów dalej, na nabrzeżu, stoi sześćdziesiąt par żeliwnych butów — pomnik <b>„Buty na brzegu Dunaju"</b> (2005). Upamiętnia Żydów rozstrzeliwanych nad rzeką przez węgierskich strzałokrzyżowców zimą 1944/45; ofiary musiały zdejmować buty, bo te były cenniejsze niż ludzkie życie. Krótki, ważny przystanek — także dla nastolatków.</p>
+    <p><b>Most Łańcuchowy</b> — pierwszy stały most między Budą a Pesztem (1849) — ufundował hrabia István Széchenyi podobno po tym, jak przez zamarzniętą rzekę nie zdążył na pogrzeb ojca. Po renowacji w 2023 r. jest niemal wyłącznie pieszy: idealny do wieczornego spaceru.</p>
+    <ul class="facts">
+      <li>Legenda głosi, że kamienne lwy u wejścia na most nie mają języków, a ich rzeźbiarz skoczył ze wstydu do Dunaju. Języki mają — tylko niewidoczne z dołu.</li>
+      <li>Nasz hotel ma 500-metrowy ogród na dachu (VI piętro) — widok na miasto na dobranoc w cenie.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 2 ============ -->
+<section class="day" id="d2">
+  <h2>Dzień 2 · sobota 1.08 — Budapeszt → chata Borzești</h2>
+  <div class="daymeta"><span class="badge drive">🚗 ~465 km · ~6¼ h</span><span class="badge stay">🛏 chata Borzești (1. z 2 nocy)</span><span class="badge">🕐 w Rumunii +1 h</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">7:00–7:45</td><td>Śniadanie (jeśli nie wliczone — piekarnia po drodze)</td></tr>
+    <tr><td class="t">7:45–8:15</td><td>Pakowanie + wczesny checkout (zgłoszony dzień wcześniej), garaż −4 przy wejściu „D"</td></tr>
+    <tr class="drv"><td class="t">8:15–11:15</td><td>🚗 Budapeszt → Oradea (~250 km); granica bez kontroli, zegarki +1 h</td></tr>
+    <tr><td class="t">12:15–13:15</td><td>Oradea: wczesny obiad, rzut oka na Piața Unirii, szybkie duże zakupy</td></tr>
+    <tr class="drv"><td class="t">13:15–16:15</td><td>🚗 Oradea → Cluj → Turda → Borzești (~215 km)</td></tr>
+    <tr><td class="t">~16:15</td><td>Zameldowanie (uzgodnione z gospodarzem), rozpakowanie</td></tr>
+    <tr><td class="t">wieczór</td><td>Kolacja w ogrodzie: telemea, zacuscă, pomidory, owoce</td></tr>
+  </table></div>
+
+  <div class="place">
+    <div class="sub">Postój · Rumunia</div>
+    <h3>Oradea — stolica secesji</h3>
+    <p>Miasto tuż za granicą, które na początku XX wieku przeżywało złoty wiek i zabudowało się secesją gęściej niż niejedna europejska stolica. Perła to <b>Pałac Czarnego Orła</b> (1907–09) — przeszklony pasaż z witrażem czarnego orła, inspirowany mediolańską Galerią Vittorio Emanuele. Zaprojektowali go Komor i Jakab, ci sami architekci, którzy stworzyli Pałac Kultury w Târgu Mureș.</p>
+  </div>
+
+  <div class="place">
+    <div class="sub">Baza · Rumunia</div>
+    <h3>Borzești i dolina Iary — przedsionek Gór Apuseni</h3>
+    <p>Nasza pierwsza chata stoi w maleńkiej wsi w gminie Iara, u stóp Gór Apuseni — „Zachodnich" gór Transylwanii, słynących z krasu: to kraina tysięcy jaskiń, wywierzysk i wąwozów. Praktyczny bonus: do wejścia w wąwóz Cheile Turzii mamy stąd kwadrans, pod Salinę pół godziny.</p>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 3 ============ -->
+<section class="day" id="d3">
+  <h2>Dzień 3 · niedziela 2.08 — Salina Turda i Cheile Turzii</h2>
+  <div class="daymeta"><span class="badge drive">🚗 lokalnie ~60 km</span><span class="badge stay">🛏 chata Borzești (2. noc)</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">8:45–9:25</td><td>🚗 dojazd pod Salinę (parking Aleea Durgăului, 10 lei/h)</td></tr>
+    <tr><td class="t">9:30–12:30</td><td><b>Salina Turda</b> (bilety online na slot!): młyn, kręgle, łódki. Kurtki — 10–12 °C</td></tr>
+    <tr><td class="t">12:45–14:00</td><td>Obiad w Turdzie (ciorbă, mici, plăcinte)</td></tr>
+    <tr><td class="t">14:30–17:15</td><td><b>Cheile Turzii</b> — mostki i ściany wąwozu (wstęp 4 lei gotówką)</td></tr>
+    <tr><td class="t">17:30</td><td>Powrót do chaty (kwadrans!) — wieczór w ogrodzie</td></tr>
+  </table></div>
+
+  <div class="place">
+    <div class="sub">Gwiazda dnia · 120 m pod ziemią</div>
+    <h3>Salina Turda — kopalnia, która została parkiem rozrywki</h3>
+    <p>Sól wydobywano tu już w czasach rzymskiej Dacji, a pierwszy dokument wspomina kopalnię w <b>1271 roku</b>. Przez ponad 600 lat górnicy schodzili w dół ręcznie kutymi szybami; wydobycie ustało w 1932 r., a w czasie II wojny komory służyły jako schron przeciwlotniczy — potem przez dekady... dojrzewały tu sery. Po wielkiej renowacji (2010) podziemia zamieniły się w najbardziej surrealistyczny park rozrywki Europy: w komorze Rudolf, 42 m wysokiej, kręci się diabelski młyn, a na dnie komory Terezia — 112 m pod powierzchnią — pływa się łódkami po podziemnym jeziorze wokół wyspy z solnych osadów.</p>
+    <aside class="legend"><span class="tag">Ciekawostka techniczna</span>
+    W komorze Rudolf stoi <b>„crivac" z 1881 roku</b> — drewniany kierat, którym konie wyciągały sól na powierzchnię. To jedyna taka maszyna w Europie zachowana na oryginalnym miejscu pracy. Konie, które tu trafiały, często już nie wracały na powierzchnię.</aside>
+    <ul class="facts">
+      <li>Stała temperatura 10–12 °C i aerozol solny sprawiają, że kopalnia działa też jako sanatorium — poniżej strefy turystycznej jest sala haloterapii dla astmatyków.</li>
+      <li>Media regularnie okrzykują Salinę „najpiękniejszym podziemnym miejscem świata" — wnętrze z futurystycznym oświetleniem porównywano do bazy z filmów sci-fi.</li>
+      <li>Echo w komorze Terezia potrafi powtórzyć dźwięk kilkanaście razy — przetestujcie z łódki.</li>
+    </ul>
+    <div class="prak"><b>Praktycznie:</b> niedziela = taryfa weekendowa (90 lei dorosły / 59 dzieci) i największy tłok tygodnia — bilety online, wejście z rana. Diabelski młyn 35 lei, łódka 56 lei (bierzemy dwie). Pełne buty, kurtki.</div>
+  </div>
+
+  <div class="place">
+    <div class="sub">Popołudnie · wąwóz</div>
+    <h3>Cheile Turzii — szczelina świętego Władysława</h3>
+    <p>Wapienny wąwóz o ścianach dochodzących do 300 metrów wygląda, jakby ktoś rozciął płaskowyż jednym cięciem — i dokładnie tak tłumaczy go legenda: gdy węgierski król <b>Władysław I Święty</b> uciekał przed Kumanami, góra rozstąpiła się za jego koniem, odcinając pogoń. W skale miejscowi pokazują do dziś „odcisk kopyta". Geologia mówi prozaiczniej: przez miliony lat potok Hășdate przepiłował się przez wapienny masyw.</p>
+    <p>Ścieżka dnem przekracza potok czterema wiszącymi mostkami, a nad głowami turystów wiszą wspinacze — to jeden z najstarszych rejonów wspinaczkowych Rumunii, z ponad tysiącem dróg. Rezerwat chroni też ponad <b>tysiąc gatunków roślin</b>, w tym gatunki stepowe i śródziemnomorskie, które przetrwały tu w mikroklimacie szczeliny.</p>
+    <div class="prak"><b>Praktycznie:</b> wstęp symboliczne 4 lei (gotówka, kasjer za pierwszym mostkiem), buty z bieżnikiem — kamienie bywają śliskie. W niedzielne popołudnie tłum rzednie po 15–16.</div>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 4 ============ -->
+<section class="day" id="d4">
+  <h2>Dzień 4 · poniedziałek 3.08 — Transfogaraska</h2>
+  <div class="daymeta"><span class="badge drive">🚗 ~470 km · ~9¼ h — dzień-przeprawa</span><span class="badge stay">🛏 chata Predeluț (1. z 3 nocy)</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">8:00</td><td>Wyjazd z Borzești (wcześniejsze wymeldowanie potwierdzone)</td></tr>
+    <tr class="drv"><td class="t">8:00–10:30</td><td>🚗 przez Turdę i A10 do Sybina (~185 km)</td></tr>
+    <tr><td class="t">10:30–11:30</td><td>Sybin: kawa, Piața Mare, Most Kłamców; prowiant na góry</td></tr>
+    <tr class="drv"><td class="t">11:30–12:45</td><td>🚗 do Cârțișoary + tankowanie do pełna</td></tr>
+    <tr><td class="t">12:45–13:20</td><td>Bâlea Cascadă — rzut oka na wodospad</td></tr>
+    <tr class="drv"><td class="t">13:20–14:10</td><td>🚗 serpentyny na górę, postoje foto</td></tr>
+    <tr><td class="t">14:10–15:20</td><td><b>Bâlea Lac (2034 m)</b> — spacer i obiad z budek; kurtki!</td></tr>
+    <tr class="drv"><td class="t">15:20–16:35</td><td>🚗 zjazd południowy, punkty widokowe</td></tr>
+    <tr><td class="t">16:35–16:55</td><td>Zapora Vidraru</td></tr>
+    <tr><td class="t">17:35–18:05</td><td>Klasztor Curtea de Argeș</td></tr>
+    <tr class="drv"><td class="t">18:05–20:35</td><td>🚗 przez Câmpulung i Bran do Predeluț (~120 km)</td></tr>
+  </table></div>
+
+  <div class="place">
+    <div class="sub">Postój · saskie miasto</div>
+    <h3>Sybin — miasto, które patrzy</h3>
+    <p>Hermannstadt — najpotężniejsze z siedmiu saskich miast Siedmiogrodu (stąd niemiecka nazwa regionu: Siebenbürgen). Z dachów spoglądają słynne <b>„oczy Sybina"</b> — lukarny wentylacyjne strychów, które wyglądają jak przymrużone powieki. <b>Most Kłamców</b> (1859), pierwszy żeliwny most Rumunii, wg legendy zawali się pod każdym, kto na nim skłamie — testowano na nim podobno kupców i zakochanych. Na razie stoi.</p>
+  </div>
+
+  <div class="place">
+    <div class="sub">Gwiazda dnia · droga</div>
+    <h3>Transfogaraska — szalony pomnik dyktatora</h3>
+    <p>Po inwazji wojsk Układu Warszawskiego na Czechosłowację w 1968 r. Nicolae Ceaușescu wpadł w obsesję: gdyby Sowieci weszli do Rumunii, armia musi móc przerzucić wojska przez Fogarasze. Tak w latach <b>1970–74</b> powstała najbardziej widowiskowa droga Europy — 90 km serpentyn przez najwyższe pasmo Karpat Rumuńskich. Budowało ją wojsko, zużywając około <b>6 tysięcy ton dynamitu</b>; oficjalnie zginęło 40 żołnierzy, nieoficjalnie mówi się o kilkuset.</p>
+    <p>Militarnie droga okazała się bezużyteczna (zimą jest zasypana przez pół roku), ale w 2009 r. ekipa „Top Gear" ogłosiła ją <b>„najlepszą drogą świata"</b> — i od tego czasu każdego lata pielgrzymują tu kierowcy z całego kontynentu. Kulminacja: polodowcowy kocioł z jeziorem <b>Bâlea</b> na 2034 m i najdłuższy tunel Rumunii (887 m) pod przełęczą.</p>
+    <ul class="facts">
+      <li>Różnica temperatur między doliną a jeziorem potrafi latem wynosić 20 stopni — na górze bywa 5–10 °C i wieje. Kurtki to nie sugestia.</li>
+      <li>Przy drodze żebrzą niedźwiedzie brunatne. Karmienie = mandat do 30 000 lei i realne niebezpieczeństwo — szyby zamknięte, foto z auta.</li>
+      <li>Zimą przy jeziorze działa hotel wykuty w całości z lodu — co roku budowany od nowa.</li>
+    </ul>
+  </div>
+
+  <div class="place">
+    <div class="sub">Zjazd południowy</div>
+    <h3>Vidraru i klasztor z legendą Manolego</h3>
+    <p><b>Zapora Vidraru</b> (1966) — 166-metrowy betonowy łuk, w chwili ukończenia piąta budowla tego typu w Europie. Nad jeziorem stoi 8-metrowy stalowy Prometeusz z piorunem — pomnik „Elektryczności". W 2026 r. zbiornik przechodzi wielką modernizację: jezioro spuszczono i od wiosny napełnia się na nowo, więc zobaczymy je w stanie, w jakim nie widział go nikt od 60 lat.</p>
+    <p>Niżej, w Curtea de Argeș — dawnej stolicy Wołoszczyzny — stoi neobizantyjska katedra (1517) z najsłynniejszą rumuńską legendą w murach. Mistrz budowlany <b>Manole</b> nie mógł ukończyć świątyni: co zbudowano za dnia, nocą się waliło. Sen podpowiedział mu, że musi zamurować w ścianie pierwszą kobietę, która rano przyniesie robotnikom jedzenie. Przyszła jego własna żona, Ana. Manole dotrzymał przysięgi — a gdy po ukończeniu dzieła fundator kazał zabrać budowniczym drabiny, by nigdy nie stworzyli nic piękniejszego, Manole zrobił sobie skrzydła z gontów i skoczył. Tam, gdzie spadł, bije źródło nazwane jego imieniem.</p>
+    <ul class="facts">
+      <li>W katedrze spoczywają rumuńscy królowie: Carol I, Ferdynand Zjednoczyciel, królowa Maria oraz — od 2017 r. — ostatni król Michał I.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 5 ============ -->
+<section class="day" id="d5">
+  <h2>Dzień 5 · wtorek 4.08 — Niedźwiedzie i Bran</h2>
+  <div class="daymeta"><span class="badge drive">🚗 lokalnie ~95 km</span><span class="badge stay">🛏 chata Predeluț (2. noc)</span><span class="badge">🎟 bilety: 11:00 i 18:00</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">8:30–9:45</td><td>Leniwe śniadanie przy chacie</td></tr>
+    <tr class="drv"><td class="t">10:10–10:40</td><td>🚗 do rezerwatu (ostatnie 2 km szutrem); być 20 min przed turą</td></tr>
+    <tr><td class="t">11:00–12:15</td><td><b>Libearty</b> — tura z przewodnikiem</td></tr>
+    <tr class="drv"><td class="t">12:20–13:10</td><td>🚗 Zărnești → Braszów (~40 min)</td></tr>
+    <tr><td class="t">13:15–14:30</td><td>Obiad na starówce Braszowa</td></tr>
+    <tr><td class="t">14:30–15:40</td><td>Starówka: Piața Sfatului, Strada Sforii, brama Ecaterinei</td></tr>
+    <tr><td class="t">15:45–16:45</td><td><b>Tâmpa kolejką</b> — panorama czerwonych dachów</td></tr>
+    <tr class="drv"><td class="t">16:50–17:40</td><td>🚗 Braszów → Bran (parking; pod bramą 17:50)</td></tr>
+    <tr><td class="t">18:00–19:30</td><td><b>Zamek Bran</b> — wieczorne wejście z biletu</td></tr>
+    <tr><td class="t">19:45</td><td>Powrót do chaty (5 min); kolacja, ognisko/balia</td></tr>
+  </table></div>
+  <div class="prak"><b>Bufor dnia:</b> gdyby starówka się przeciągała — Tâmpę porzucamy bez żalu. Świętością dnia jest bilet do Branu na 18:00.</div>
+
+  <div class="place">
+    <div class="sub">Rano · las dębowy</div>
+    <h3>Libearty — sto drugich szans</h3>
+    <p>Największe sanktuarium niedźwiedzi brunatnych <b>na świecie</b>: 69 hektarów dębowego lasu nad Zărnești, dom dla ponad setki zwierząt. Założyła je w 2005 r. Cristina Lapis po tym, jak zobaczyła trzy niedźwiedzie wegetujące w klatkach przy restauracjach jako „atrakcje dla gości" — pierwszemu z nich, Mai, obiecała nad klatką, że zmieni los takich jak ona. Dziś trafiają tu niedźwiedzie z cyrków, prywatnych klatek i zoo-koszmarków z całej Europy, a nawet ratowane lwy.</p>
+    <ul class="facts">
+      <li>Rumuńskie Karpaty to dom największej populacji niedźwiedzia brunatnego w UE — szacunki mówią o 7–8 tysiącach osobników.</li>
+      <li>Zwierzęta po latach w klatkach uczą się tu wszystkiego od nowa: pierwszej kąpieli w basenie, hibernacji, wspinaczki. Przewodnicy znają historię każdego z imienia.</li>
+      <li>Zwiedzanie wyłącznie z przewodnikiem i tylko rano — po południu las należy do niedźwiedzi.</li>
+    </ul>
+    <div class="prak"><b>Praktycznie:</b> bilety imienne na 11:00 (bezzwrotne) — potwierdzenie zapisane offline, bo zasięg pod lasem bywa słaby.</div>
+  </div>
+
+  <div class="place">
+    <div class="sub">Popołudnie · miasto</div>
+    <h3>Braszów — Kronstadt pod czarnym kościołem</h3>
+    <p>Miasto założyli w 1211 r. sprowadzeni przez króla Węgier <b>Krzyżacy</b> — zanim wyrzucono ich za nadmierne ambicje, zdążyli ufundować gród, który sasi rozbudowali w handlową potęgę. <b>Czarny Kościół</b> — największa gotycka świątynia między Wiedniem a Stambułem — zawdzięcza nazwę wielkiemu pożarowi z 1689 r., który osmalił mury na czarno. W środku: 4000-piszczałkowe organy i największa poza Turcją kolekcja osmańskich kobierców, wieszanych tu przez kupców jako wota za szczęśliwe powroty z południa.</p>
+    <ul class="facts">
+      <li><b>Strada Sforii</b> („ulica Sznurowa", ~1,3 m szerokości) — jedna z najwęższych uliczek Europy; dawniej przejście przeciwpożarowe, dziś zagłębie selfie.</li>
+      <li>Napis „BRAȘOV" na górze Tâmpa mruga do Hollywood — kolejka wjeżdża w 3 minuty; o 15:45 zgarniamy panoramę czerwonych dachów w pełnym słońcu.</li>
+      <li>Brama Ecaterinei (1559) z czterema wieżyczkami to nie ozdoba: cztery baszty oznaczały, że miasto ma prawo miecza — mogło skazywać na śmierć.</li>
+    </ul>
+  </div>
+
+  <div class="place">
+    <div class="sub">Wieczór · zamek</div>
+    <h3>Bran — zamek, w którym Drakula nigdy nie spał</h3>
+    <p>Zbudowany w 1377 r. przez sasów z Braszowa jako komora celna i strażnica przełęczy, przycupnięty na 57-metrowej skale. Z historycznym Vladem Țepeșem — hospodarem, który wrogów nabijał na pal i „podpisał się" pod legendą Drakuli — łączy go niewiele: Vlad najpewniej tędy przejeżdżał, a wg niektórych źródeł spędził tu krótko czas w lochu. <b>Bram Stoker nigdy nie był w Rumunii</b>; swój zamek hrabiego opisał zza biurka w Londynie, a świat po prostu uznał, że Bran pasuje do opisu najlepiej.</p>
+    <p>Prawdziwa historia jest ciekawsza od wampirzej: po 1920 r. zamek stał się ukochaną rezydencją <b>królowej Marii</b> — wnuczki królowej Wiktorii i cara Aleksandra II, która przerobiła surową warownię na bajkowy dom pełen sekretnych schodów. Zgodnie z jej wolą serce królowej, złożone w srebrnej szkatule, wróciło po latach w okolice zamku.</p>
+    <ul class="facts">
+      <li>Wejście o 18:00 to mały trik: autokary dawno odjechały, a niskie słońce złoci wieżyczki — zamek prawie tylko dla nas.</li>
+      <li>W środku kręte przejście „tajnymi schodami" w grubości muru — nastolatki je uwielbiają.</li>
+      <li>Jarmark u podnóża to zagłębie wampirzych pamiątek przednio kiczowatych — budżet na kubek z Drakulą wskazany.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 6 ============ -->
+<section class="day" id="d6">
+  <h2>Dzień 6 · środa 5.08 — dzień elastyczny</h2>
+  <div class="daymeta"><span class="badge drive">🚗 wg wariantu</span><span class="badge stay">🛏 chata Predeluț (3. noc)</span><span class="badge">decyzja rano: pogoda + siły</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">🪜 przygoda</td><td>Kanion 7 Scări (wejście ~10:00–11:00, pętla 2,5–3,5 h) → późny obiad w Braszowie → wieczór przy chacie (starówka zaliczona w D5)</td></tr>
+    <tr><td class="t">💦 upał</td><td>Poranek przy chacie → Paradisul Acvatic (11:00–15:00) → wieczór przy chacie</td></tr>
+    <tr><td class="t">🐴 rodzinnie</td><td>Jazda konna / pętla Peștera–Măgura → obiad regionalny → wieczór przy chacie</td></tr>
+  </table></div>
+
+  <div class="place">
+    <div class="sub">Wariant przygodowy</div>
+    <h3>Kanion 7 Scări — wodospadami w górę</h3>
+    <p>Potok Șapte Scări przepiłował wapienie masywu Piatra Mare na wysokość ponad 50 metrów, zostawiając kaskadę siedmiu progów. Pokonuje się je systemem metalowych drabin i pomostów przykręconych do mokrej skały — pół godziny czystej przygody, którą pierwsi turyści (sascy zapaleńcy z klubu SKV) urządzali tu już pod koniec XIX wieku, wtedy po drewnianych drabinach. Nad kanionem wisi 21-odcinkowa tyrolka — jedna z najdłuższych w kraju.</p>
+    <div class="prak"><b>Praktycznie:</b> kanion czynny od 10:00 (25/15 lei); po ulewach bywa zamykany — status sprawdzamy dzień wcześniej. Buty trekkingowe, będzie mokro. Tyrolka od 45 kg/140 cm.</div>
+  </div>
+
+  <div class="place">
+    <div class="sub">Wariant rodzinny</div>
+    <h3>Peștera i Măgura — wioski na grzbiecie</h3>
+    <p>Dwie pasterskie wsie rozsypane po łąkach na wysokości ~1000 m, dokładnie między dwoma masywami: po jednej stronie 25-kilometrowa wapienna grań <b>Piatra Craiului</b> (najdłuższa taka w Rumunii), po drugiej — płaskowyż Bucegi. Ludzie żyją tu z transhumancji — sezonowego wypasu owiec — od stuleci, a krajobraz tarasowych łąk z szopami na siano wygląda jak z innego wieku. Spacer gruntową drogą między wioskami to najlepsze panoramy okolicy bez metra przewyższenia „na ostro".</p>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 7 ============ -->
+<section class="day" id="d7">
+  <h2>Dzień 7 · czwartek 6.08 — Predeluț → Tatry</h2>
+  <div class="daymeta"><span class="badge drive">🚗 ~860 km · ~10 h — najdłuższy dzień</span><span class="badge stay">🛏 Tatranská Javorina (bezzwrotna!)</span><span class="badge">🕐 za granicą −1 h</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">8:00</td><td>Wyjazd (czas RO)</td></tr>
+    <tr class="drv"><td class="t">8:00–10:15</td><td>🚗 przez Braszów do Sighișoary (~170 km)</td></tr>
+    <tr><td class="t">10:15–11:30</td><td><b>Sighișoara</b> — szybka pętla po cytadeli; kanapki na drogę</td></tr>
+    <tr class="drv"><td class="t">11:30–16:00</td><td>🚗 przez Târgu Mureș i Cluj do Oradei (~330 km); obiad przy trasie</td></tr>
+    <tr class="drv"><td class="t">15:00–17:30</td><td>(już czas HU/SK) 🚗 Oradea → Debreczyn → Miszkolc</td></tr>
+    <tr class="drv"><td class="t">17:30–18:45</td><td>🚗 Miszkolc → Koszyce</td></tr>
+    <tr><td class="t">18:45–19:45</td><td>Szybka kolacja przy Hlavnej w Koszycach</td></tr>
+    <tr class="drv"><td class="t">19:45–21:30</td><td>🚗 przez Poprad pod Tatry Bielskie</td></tr>
+    <tr><td class="t">~21:30</td><td>Zameldowanie (okno do 22:00; przy poślizgu dzwonić)</td></tr>
+  </table></div>
+
+  <div class="place">
+    <div class="sub">Postój · UNESCO</div>
+    <h3>Sighișoara — miasto, które nigdy nie wymarło</h3>
+    <p>Jedyna w Europie <b>stale zamieszkana średniowieczna cytadela</b> — za murami z dziewięcioma wieżami cechowymi ludzie mieszkają nieprzerwanie od 800 lat. Nad bramą góruje 64-metrowa Wieża Zegarowa z ruchomymi figurkami dni tygodnia, a przy rynku stoi dom, w którym w latach 1431–35 mieszkał Vlad Dracul — i gdzie wedle tradycji urodził się jego syn, <b>Vlad Țepeș</b>. Nasza trasa: brama → Piața Cetății → Kryte Schody (175 zadaszonych stopni z 1642 r., budowanych, by uczniowie suchą nogą docierali zimą do szkoły na wzgórzu).</p>
+  </div>
+
+  <div class="place">
+    <div class="sub">Nocleg · Słowacja</div>
+    <h3>Tatranská Javorina — myśliwski zakątek Hohenlohego</h3>
+    <p>Wioska u stóp Tatr Bielskich, tuż przy przejściu Jurgów/Podspády. Pod koniec XIX w. całą okolicę wykupił pruski książę <b>Christian Hohenlohe</b> — urządził tu prywatny rewir myśliwski, zbudował pałacyk i drewniany kościółek (1902), a do dziś krąży o nim opowieść, że sprowadzał do Tatr żubry i kamzice. Dla nas: nocleg z widokiem na wapienne ściany Tatr Bielskich i najkrótsza droga do domu.</p>
+  </div>
+</section>
+
+<!-- ============ DZIEŃ 8 ============ -->
+<section class="day" id="d8">
+  <h2>Dzień 8 · piątek 7.08 — Tatry → Wrocław</h2>
+  <div class="daymeta"><span class="badge drive">🚗 ~410 km · ~5 h — lekki finał</span></div>
+  <div class="tlwrap"><table class="tl">
+    <tr><td class="t">8:00–9:00</td><td>Śniadanie z widokiem na Tatry Bielskie</td></tr>
+    <tr><td class="t">9:00–10:30</td><td>Bonus tatrzański: spacerek ku Dolinie Białki / punkt widokowy w Ždiarze (wymeldowanie do 11:00)</td></tr>
+    <tr class="drv"><td class="t">10:30–11:30</td><td>🚗 przez Jurgów do Nowego Targu (granica = 2 min od obiektu)</td></tr>
+    <tr><td class="t">11:30–13:00</td><td>Obiad po drodze (Nowy Targ / Rabka / przy A4)</td></tr>
+    <tr class="drv"><td class="t">13:00–16:30</td><td>🚗 Kraków → A4 → Wrocław</td></tr>
+    <tr><td class="t">~16:30</td><td>Dom 🏠</td></tr>
+  </table></div>
+  <div class="place">
+    <div class="sub">Na deser</div>
+    <h3>Ždiar i Tatry Bielskie</h3>
+    <p>Tatry Bielskie to „ta trzecia", najmniej znana część Tatr — wapienna, biała grań zamknięta dla turystyki masowej jako rezerwat ścisły, przez co widok na nią jest dziko czysty. Góralska wieś Ždiar słynie z malowanych na niebiesko drewnianych chat — dobre tło na ostatnie rodzinne zdjęcie wyprawy, zanim serpentyny zamienią się w autostradę.</p>
+  </div>
+</section>
+
+<!-- ============ PRAKTYCZNE ============ -->
+<section class="day" id="praktyczne">
+  <h2>Praktyczne</h2>
+  <div class="grid2">
+    <div class="pcard">
+      <h3>Rezerwacje — stan</h3>
+      <table class="mini">
+        <tr><td class="ok">✅</td><td>Wszystkie noclegi (Rooftop Budapeszt · Borzești ×2 · Predeluț ×3 · Javorina)</td></tr>
+        <tr><td class="ok">✅</td><td>Libearty wt 11:00 · Bran wt 18:00</td></tr>
+        <tr><td>🔴</td><td>Kontakt z gospodarzem Borzești — przyjazd ~16:15 (okno 14:00–15:30)</td></tr>
+        <tr><td>🔴</td><td>Rooftop: zgłosić sobotni checkout ~8:00 przy piątkowym zameldowaniu</td></tr>
+        <tr><td>🟠</td><td>Salina Turda online — niedziela 2.08, slot ~9:30</td></tr>
+        <tr><td>🟡</td><td>Winiety CZ + SK + HU (start 31.07!) + rovinieta RO — tylko oficjalne serwisy</td></tr>
+      </table>
+    </div>
+    <div class="pcard">
+      <h3>Pieniądze i czas</h3>
+      <table class="mini">
+        <tr><td>🇷🇴</td><td>lej (RON): 10 lei ≈ 8,6 zł · gotówka na wąwóz, parkingi i kasy</td></tr>
+        <tr><td>🇭🇺</td><td>forint: 1000 Ft ≈ 10,5 zł</td></tr>
+        <tr><td>🕐</td><td>Rumunia = PL/HU <b>+1 godzina</b> — przestawiamy się dwa razy</td></tr>
+        <tr><td>🅿️</td><td>Garaż w Budapeszcie: 20 €/d, <b>max 180 cm</b> — sprawdzić wysokość auta!</td></tr>
+      </table>
+    </div>
+    <div class="pcard">
+      <h3>Pakowanie celowane</h3>
+      <table class="mini">
+        <tr><td>🧥</td><td>Kurtki + pełne buty: Salina 10 °C, Bâlea 5–10 °C</td></tr>
+        <tr><td>🥾</td><td>Buty z bieżnikiem: Cheile Turzii i 7 Scări (mokro!)</td></tr>
+        <tr><td>👙</td><td>Stroje kąpielowe (aquapark), latarka w telefonie (Kryte Schody)</td></tr>
+        <tr><td>🔋</td><td>Power bank + bilety offline (Libearty — słaby zasięg pod lasem)</td></tr>
+        <tr><td>⛽</td><td>Pełny bak w Cârțișoarze przed Transfogaraską</td></tr>
+      </table>
+    </div>
+    <div class="pcard">
+      <h3>🃏 W zanadrzu — bez reorganizacji planu</h3>
+      <table class="mini">
+        <tr><td>🏞</td><td><b>Cheile Borzeștilor</b> — dziki mini-wąwóz startujący z naszej wsi; wieczór 1.08 lub poranek 3.08</td></tr>
+        <tr><td>🏘</td><td><b>Rimetea</b> — biała wieś pod skałą Piatra Secuiului, ~30 min od chaty; kolacja + złota godzina (ruiny Colțești niedostępne)</td></tr>
+        <tr><td>🦖</td><td><b>Dino Parc Râșnov</b> — 125 dinozaurów; w D5 tylko ZAMIAST bloku Braszów+Tâmpa</td></tr>
+        <tr><td>🌧</td><td>Jaskinia Valea Cetății (deszcz) · opactwo Cârța i Cascada Capra (fotostopy D4)</td></tr>
+      </table>
+    </div>
+    <div class="pcard">
+      <h3>Zasady dni-przepraw (D4 i D7)</h3>
+      <table class="mini">
+        <tr><td>⏱</td><td>Wyjazd o pełnej godzinie, postoje wg planu — pół godziny poślizgu to kolacja po 21</td></tr>
+        <tr><td>🐻</td><td>Niedźwiedzie przy Transfogaraskiej: nie karmić, nie wysiadać</td></tr>
+        <tr><td>🌧</td><td>Plany B w kieszeni: DN7C zamknięta → przez Făgăraș; kanion zamknięty → aquapark</td></tr>
+        <tr><td>📞</td><td>Javorina bezzwrotna — przy poślizgu > 30 min dzwonić (zameldowanie do 22:00)</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Karpacka pętla · 31.07–7.08.2026 · plan rodzinny (2+2, 11 i 15 lat) · wersja z 27.07.2026.<br>
+  Godziny i ceny zweryfikowane w źródłach oficjalnych w lipcu 2026 — przed każdym punktem dnia obowiązuje szybki rzut oka na pogodę i status atrakcji.
+</footer>
+
+</div>
